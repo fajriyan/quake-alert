@@ -5,6 +5,8 @@ import Chart from "../../components/Chart";
 import { getDepthTag } from "../../lib/getDepthTag";
 import FilterBar from "../../components/FilterBar";
 import RegionalSummary from "../../components/RegionalSummary";
+import Maps from "../../components/Maps";
+import DistanceToQuake from "../../components/DistanceToQuake";
 
 const LatestView = ({
    setIsOpen,
@@ -222,6 +224,10 @@ const LatestView = ({
                                                 </span>
                                                 {GDM?.Coordinates}
                                              </a>
+                                             <DistanceToQuake
+                                                quake={GDM}
+                                                className="mt-1 block"
+                                             />
                                           </td>
                                        </tr>
                                     );
@@ -244,6 +250,10 @@ const LatestView = ({
                   </div>
 
                   <RegionalSummary GD={GD} hotspots={hotspots} />
+
+                  <div className="relative z-0 mt-6 overflow-hidden rounded-xl">
+                     <Maps data={GD} />
+                  </div>
                </div>
             </div>
 

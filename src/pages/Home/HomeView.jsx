@@ -4,6 +4,8 @@ import GeolocationInformation from "../../components/GeolocationInformation";
 import { Link } from "react-router-dom";
 import Magnitudo from "../../components/Magnitudo";
 import NotificationToggle from "../../components/NotificationToggle";
+import DistanceToQuake from "../../components/DistanceToQuake";
+import ShareQuake from "../../components/ShareQuake";
 import { getRelativeTime } from "../../lib/dateUtils";
 import textProcessing from "../../lib/textProcessing";
 
@@ -265,6 +267,11 @@ const HomeView = ({ GD, GT, loadGT, driverObj, loadGD }) => {
                                  </span>
                               </li>
                            </ul>
+
+                           <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2">
+                              <DistanceToQuake quake={GT} />
+                              <ShareQuake quake={GT} />
+                           </div>
                         </div>
 
                         <div

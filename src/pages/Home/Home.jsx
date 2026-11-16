@@ -2,10 +2,22 @@ import { driver } from "driver.js";
 import HomeView from "./HomeView";
 import { useBMKGsummary, useGMBKGFeel } from "../../lib/api";
 import AutoRefreshToggle from "../../components/AutoRefreshToggle";
+import RefreshStatus from "../../components/RefreshStatus";
 
 const Home = () => {
-  const { data: GT, isLoading: loadGT, refetch: reGT } = useBMKGsummary();
-  const { data: GD, isLoading: loadGD, refetch: reDG } = useGMBKGFeel();
+  const {
+    data: GT,
+    isLoading: loadGT,
+    isError: summaryError,
+    dataUpdatedAt: summaryUpdatedAt,
+    refetch: reGT,
+  } = useBMKGsummary();
+  const {
+    data: GD,
+    isLoading: loadGD,
+    isError: feelError,
+    refetch: reDG,
+  } = useGMBKGFeel();
 
   const driverObj = driver({
     popoverClass: "driverjs-theme",
@@ -44,6 +56,16 @@ const Home = () => {
 
   return (
     <div className="">
+      <div className="container mx-auto px-3 pt-5 md:px-0">
+        <RefreshStatus
+          dataUpdatedAt={summaryUpdatedAt}
+          isError={summaryError || feelError}
+          isLoading={loadGT || loadGD}
+          onRetry={async () => {
+            await Promise.all([reGT(), reDG()]);
+          }}
+        />
+      </div>
       <HomeView
         GD={GD}
         GT={GT}

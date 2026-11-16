@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import LatestView from "./LatestView";
 import { useGMBKGTerkini } from "../../lib/api";
 import AutoRefreshToggle from "../../components/AutoRefreshToggle";
+import RefreshStatus from "../../components/RefreshStatus";
 import { exportRowsToCSV, exportRowsToJSON } from "../../lib/exportData";
 import { buildHotspots } from "../../lib/hotspotCluster";
 import { filterGempa } from "../../lib/filterGempa";
@@ -19,7 +20,13 @@ const exportHeaders = [
 ];
 
 const Latest = () => {
-   const { data: GD, isLoading: loadGD, refetch: reGD } = useGMBKGTerkini();
+   const {
+      data: GD,
+      isLoading: loadGD,
+      isError,
+      dataUpdatedAt,
+      refetch: reGD,
+   } = useGMBKGTerkini();
    const [isOpen, setIsOpen] = useState(false);
    const [open, setOpen] = useState(false);
    const [params] = useSearchParams();
@@ -29,6 +36,14 @@ const Latest = () => {
 
    return (
       <div className="">
+         <div className="container mx-auto px-3 pt-4 md:px-0">
+            <RefreshStatus
+               dataUpdatedAt={dataUpdatedAt}
+               isError={isError}
+               isLoading={loadGD}
+               onRetry={reGD}
+            />
+         </div>
          <LatestView
             GD={rows}
             total={GD?.length ?? 0}

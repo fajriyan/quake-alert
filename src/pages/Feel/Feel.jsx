@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import FeelView from "./FeelView";
 import { useGMBKGFeel } from "../../lib/api";
 import AutoRefreshToggle from "../../components/AutoRefreshToggle";
+import RefreshStatus from "../../components/RefreshStatus";
 import { exportRowsToCSV, exportRowsToJSON } from "../../lib/exportData";
 import { buildHotspots } from "../../lib/hotspotCluster";
 import { filterGempa } from "../../lib/filterGempa";
@@ -19,7 +20,13 @@ const exportHeaders = [
 ];
 
 const Feel = () => {
-   const { data: GD, isLoading: loadGD, refetch: reGD } = useGMBKGFeel();
+   const {
+      data: GD,
+      isLoading: loadGD,
+      isError,
+      dataUpdatedAt,
+      refetch: reGD,
+   } = useGMBKGFeel();
    const [isOpen, setIsOpen] = useState(false);
    const [open, setOpen] = useState(false);
    const [params] = useSearchParams();
@@ -29,6 +36,14 @@ const Feel = () => {
 
    return (
       <div className="">
+         <div className="container mx-auto px-3 pt-4 md:px-0">
+            <RefreshStatus
+               dataUpdatedAt={dataUpdatedAt}
+               isError={isError}
+               isLoading={loadGD}
+               onRetry={reGD}
+            />
+         </div>
          <FeelView
             GD={rows}
             total={GD?.length ?? 0}
