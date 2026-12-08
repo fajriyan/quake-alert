@@ -7,6 +7,8 @@ import RefreshStatus from "../../components/RefreshStatus";
 import { exportRowsToCSV, exportRowsToJSON } from "../../lib/exportData";
 import { buildHotspots } from "../../lib/hotspotCluster";
 import { filterGempa } from "../../lib/filterGempa";
+import useUserLocation from "../../lib/useUserLocation";
+import { quakeDistanceKm } from "../../lib/geo";
 
 const exportHeaders = [
    "Tanggal",
@@ -31,7 +33,16 @@ const Latest = () => {
    const [open, setOpen] = useState(false);
    const [params] = useSearchParams();
 
-   const rows = filterGempa(GD, params);
+   const location = useUserLocation();
+   const filtered = filterGempa(GD, params);
+   const rows =
+      params.get("dekat") === "1" && location
+         ? [...filtered].sort(
+              (a, b) =>
+                 (quakeDistanceKm(location, a) ?? Infinity) -
+                 (quakeDistanceKm(location, b) ?? Infinity),
+           )
+         : filtered;
    const hotspots = buildHotspots(rows, 30);
 
    return (

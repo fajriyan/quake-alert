@@ -7,6 +7,7 @@ import FilterBar from "../../components/FilterBar";
 import RegionalSummary from "../../components/RegionalSummary";
 import Maps from "../../components/Maps";
 import DistanceToQuake from "../../components/DistanceToQuake";
+import TsunamiBadge from "../../components/TsunamiBadge";
 
 const LatestView = ({
    setIsOpen,
@@ -196,7 +197,12 @@ const LatestView = ({
                                              {textProcessing(GDM?.Wilayah)}
                                           </td>
                                           <td className="whitespace-nowrap px-4 py-2 group-hover:bg-slate-50 dark:group-hover:text-slate-900 dark:group-hover:bg-slate-200 capitalize border-r dark:border-gray-600">
-                                             {textProcessing(GDM?.Potensi)}
+                                             <div className="flex flex-wrap items-center gap-1">
+                                                {textProcessing(GDM?.Potensi)}
+                                                <TsunamiBadge
+                                                   potensi={GDM?.Potensi}
+                                                />
+                                             </div>
                                           </td>
                                           <td className="whitespace-nowrap px-4 py-2  group-hover:bg-slate-50 dark:group-hover:text-slate-900 dark:group-hover:bg-slate-200 hover:underline relative">
                                              <a
