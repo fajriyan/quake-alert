@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import useUserLocation from "../lib/useUserLocation";
 
 const DEPTH_OPTIONS = [
    { value: "", label: "Semua Kedalaman" },
@@ -15,6 +16,7 @@ const labelClass =
 
 const FilterBar = ({ total = 0, shown = 0 }) => {
    const [params, setParams] = useSearchParams();
+   const location = useUserLocation();
 
    const setParam = (key, value) => {
       const next = new URLSearchParams(params);
@@ -27,7 +29,8 @@ const FilterBar = ({ total = 0, shown = 0 }) => {
    const mg = params.get("mg") || "";
    const depth = params.get("kedalaman") || "";
    const dari = params.get("dari") || "";
-   const isActive = Boolean(q || mg || depth || dari);
+   const near = params.get("dekat") === "1";
+   const isActive = Boolean(q || mg || depth || dari || near);
 
    return (
       <div className="mt-4 flex flex-wrap items-end gap-3 rounded-md border border-slate-200 p-3 dark:border-gray-600">
@@ -81,6 +84,19 @@ const FilterBar = ({ total = 0, shown = 0 }) => {
          </label>
 
          <div className="ml-auto flex items-center gap-3">
+            <button
+               type="button"
+               disabled={!location}
+               onClick={() => setParam("dekat", near ? "" : "1")}
+               className={`rounded-md border px-3 py-1.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${
+                  near
+                     ? "border-purple-900 bg-purple-900 text-white"
+                     : "border-purple-900 text-slate-700 hover:bg-purple-950 hover:text-white dark:text-gray-300"
+               }`}
+            >
+               {near ? "Terdekat: aktif" : "Terdekat dari saya"}
+            </button>
+
             <span className="text-xs text-slate-500 dark:text-neutral-400">
                Menampilkan {shown} dari {total} data
             </span>
