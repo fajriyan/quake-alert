@@ -6,6 +6,7 @@ import Magnitudo from "../../components/Magnitudo";
 import NotificationToggle from "../../components/NotificationToggle";
 import DistanceToQuake from "../../components/DistanceToQuake";
 import ShareQuake from "../../components/ShareQuake";
+import TsunamiBadge from "../../components/TsunamiBadge";
 import { getRelativeTime } from "../../lib/dateUtils";
 import textProcessing from "../../lib/textProcessing";
 
@@ -260,12 +261,13 @@ const HomeView = ({ GD, GT, loadGT, driverObj, loadGD }) => {
                                     {textProcessing(GT?.Wilayah)}
                                  </span>
                               </li>
-                              <li>
-                                 <span className="flex gap-1 grow capitalize">
-                                    Potensi : <Skeleton width={"w-64"} />
-                                    {GT?.Potensi}
-                                 </span>
-                              </li>
+                                 <li>
+                                    <span className="flex flex-wrap items-center gap-1 grow capitalize">
+                                       Potensi : <Skeleton width={"w-64"} />
+                                       {GT?.Potensi}
+                                       <TsunamiBadge potensi={GT?.Potensi} />
+                                    </span>
+                                 </li>
                            </ul>
 
                            <div className="mt-3 flex w-full flex-wrap items-center justify-between gap-2">
