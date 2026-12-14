@@ -9,6 +9,7 @@ import Feel from "./pages/Feel/Feel";
 import Latest from "./pages/Latest/Latest";
 import About from "./pages/About/About";
 import Navbar from "./components/Navbar";
+import InstallPrompt from "./components/InstallPrompt";
 
 function App() {
   const theme = useState("light");
@@ -21,6 +22,7 @@ function App() {
   return (
     <ThemeContext.Provider value={theme}>
       <Navbar />
+      <InstallPrompt />
       <AnimatePresence mode="wait">
         <PageTransition key={location.pathname}>
           <Routes location={location}>
